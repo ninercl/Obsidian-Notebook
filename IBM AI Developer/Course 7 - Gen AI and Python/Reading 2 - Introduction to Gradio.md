@@ -212,3 +212,21 @@ This produces the following interface, which you can try in a browser (try uploa
 ![](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMSkillsNetwork-AI0331EN-SkillsNetwork/images/Gradio-3.png)![](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMSkillsNetwork-AI0331EN-SkillsNetwork/images/Gradio-4.png)
 
 And you're done! That's all the code you need to build a web demo for an image classifier. I
+
+---
+Lab bonus
+
+import glob
+...
+# Specify the directory where your images are
+image_dir = "/path/to/your/images"
+image_exts = ["jpg", "jpeg", "png"]  # specify the image file extensions to search for
+
+# Open a file to write the captions
+with open("captions.txt", "w") as caption_file:
+# Iterate over each image file in the directory
+	for image_ext in image_exts:
+		for img_path in glob.glob(os.path.join(image_dir, f"*.{image_ext}")):
+			# Load your image
+			raw_image = Image.open(img_path).convert('RGB')
+			...
